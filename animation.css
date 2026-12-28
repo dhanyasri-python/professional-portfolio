@@ -29,10 +29,10 @@
 }
 
 /* ==========================================
-   2. FLOWING STRIPE ANIMATION
+   2. ORIGINAL FLOWING GREEN STRIPES
 ========================================== */
 
-@keyframes drawStripe {
+@keyframes stripeMove {
     from {
         stroke-dashoffset: 1800;
     }
@@ -53,25 +53,68 @@
 }
 
 .stripe {
-    stroke-dasharray: 1800;
-    stroke-dashoffset: 0;
+    fill: none;
+    stroke: var(--lime);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    stroke-dasharray: 260 1540;
+    stroke-dashoffset: 1800;
+
+    opacity: .9;
+
     animation:
-        drawStripe 3s ease-out both,
-        stripeFloat 7s ease-in-out 3s infinite;
+        stripeMove 6s linear infinite,
+        stripeFloat 7s ease-in-out infinite;
+
     transform-box: fill-box;
     transform-origin: center;
 }
 
 .stripe-two {
-    animation-delay: .4s, 2s;
+    stroke-width: 4;
+    opacity: .8;
+
+    animation-delay: -2s, 1s;
 }
 
 .stripe-three {
-    animation-delay: .8s, 2.5s;
+    stroke-width: 2;
+    opacity: .65;
+
+    animation-delay: -4s, 2s;
 }
 
 /* ==========================================
-   3. HERO LABELS
+   3. BACKGROUND NAME
+========================================== */
+
+.hero-name-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 100%;
+    text-align: center;
+
+    font-family: var(--heading);
+    font-size: clamp(65px, 13vw, 190px);
+    font-weight: 700;
+
+    letter-spacing: -8px;
+    white-space: nowrap;
+
+    color: rgba(213, 255, 40, .16);
+
+    z-index: 4;
+    pointer-events: none;
+}
+
+/* ==========================================
+   4. HERO LABELS
 ========================================== */
 
 @keyframes fadeUp {
@@ -92,7 +135,7 @@
 }
 
 /* ==========================================
-   4. SECTION REVEAL ON SCROLL
+   5. SECTION REVEAL ON SCROLL
 ========================================== */
 
 @keyframes sectionReveal {
@@ -118,7 +161,7 @@
 }
 
 /* ==========================================
-   5. CARD HOVER EFFECTS
+   6. CARD HOVER EFFECTS
 ========================================== */
 
 .expertise-card,
@@ -135,7 +178,7 @@
 }
 
 /* ==========================================
-   6. BUTTON HOVER
+   7. BUTTON HOVER
 ========================================== */
 
 .contact-button,
@@ -152,7 +195,7 @@
 }
 
 /* ==========================================
-   7. SKILL TAG HOVER
+   8. SKILL TAG HOVER
 ========================================== */
 
 .skill-tags span {
@@ -163,7 +206,7 @@
 }
 
 /* ==========================================
-   8. IMAGE HOVER
+   9. IMAGE HOVER
 ========================================== */
 
 .project-image img {
@@ -175,7 +218,7 @@
 }
 
 /* ==========================================
-   9. NAVIGATION HOVER
+   10. NAVIGATION HOVER
 ========================================== */
 
 .navbar nav a {
@@ -189,7 +232,7 @@
 }
 
 /* ==========================================
-   10. SCROLL PROGRESS
+   11. SCROLL PROGRESS
 ========================================== */
 
 @supports (animation-timeline: scroll()) {
@@ -212,7 +255,7 @@
 }
 
 /* ==========================================
-   11. REDUCED MOTION
+   12. REDUCED MOTION
 ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
