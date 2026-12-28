@@ -1,0 +1,228 @@
+
+/* ==========================================
+   DHANYASRI PORTFOLIO
+   ANIMATION STYLESHEET
+========================================== */
+
+:root {
+    --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ==========================================
+   1. HERO IMAGE ENTRANCE
+========================================== */
+
+@keyframes imageReveal {
+    from {
+        opacity: 0;
+        transform: scale(1.04);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.main-portrait {
+    animation: imageReveal 1.5s var(--ease) both;
+}
+
+/* ==========================================
+   2. FLOWING STRIPE ANIMATION
+========================================== */
+
+@keyframes drawStripe {
+    from {
+        stroke-dashoffset: 1800;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes stripeFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+.stripe {
+    stroke-dasharray: 1800;
+    stroke-dashoffset: 0;
+    animation:
+        drawStripe 3s ease-out both,
+        stripeFloat 7s ease-in-out 3s infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.stripe-two {
+    animation-delay: .4s, 2s;
+}
+
+.stripe-three {
+    animation-delay: .8s, 2.5s;
+}
+
+/* ==========================================
+   3. HERO LABELS
+========================================== */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-image-caption,
+.hero-bottom-label {
+    animation: fadeUp 1s var(--ease) .7s both;
+}
+
+/* ==========================================
+   4. SECTION REVEAL ON SCROLL
+========================================== */
+
+@keyframes sectionReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@supports (animation-timeline: view()) {
+
+    .reveal {
+        animation: sectionReveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 30%;
+    }
+
+}
+
+/* ==========================================
+   5. CARD HOVER EFFECTS
+========================================== */
+
+.expertise-card,
+.project-card {
+    transition:
+        transform .4s var(--ease),
+        border-color .3s ease,
+        box-shadow .4s ease;
+}
+
+.expertise-card:hover,
+.project-card:hover {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .2);
+}
+
+/* ==========================================
+   6. BUTTON HOVER
+========================================== */
+
+.contact-button,
+.nav-contact {
+    transition:
+        transform .3s var(--ease),
+        background .3s ease,
+        box-shadow .3s ease;
+}
+
+.contact-button:hover,
+.nav-contact:hover {
+    transform: translateY(-4px);
+}
+
+/* ==========================================
+   7. SKILL TAG HOVER
+========================================== */
+
+.skill-tags span {
+    transition:
+        color .3s ease,
+        background .3s ease,
+        transform .3s var(--ease);
+}
+
+/* ==========================================
+   8. IMAGE HOVER
+========================================== */
+
+.project-image img {
+    transition: transform .8s var(--ease);
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.07);
+}
+
+/* ==========================================
+   9. NAVIGATION HOVER
+========================================== */
+
+.navbar nav a {
+    transition:
+        color .3s ease,
+        transform .3s ease;
+}
+
+.navbar nav a:hover {
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   10. SCROLL PROGRESS
+========================================== */
+
+@supports (animation-timeline: scroll()) {
+
+    .scroll-progress {
+        animation: progressGrow linear both;
+        animation-timeline: scroll(root);
+    }
+
+    @keyframes progressGrow {
+        from {
+            transform: scaleX(0);
+        }
+
+        to {
+            transform: scaleX(1);
+        }
+    }
+
+}
+
+/* ==========================================
+   11. REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}
